@@ -7,7 +7,8 @@ import streamlit as st
 from supabase import create_client, ClientOptions
 
 # --- CONFIGURAZIONE MOBILE ---
-st.set_page_config(page_title="Ore Atletica", page_icon="🏃‍♂️", layout="centered")
+st.set_page_config(page_title="Ore Atletica", page_icon="icona.png", layout="centered")
+
 
 st.markdown("""
     <style>
