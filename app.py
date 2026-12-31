@@ -265,10 +265,10 @@ with tab3:
                     elimina_iban(c["id"])
                     st.rerun()
 
-    if coach["ruolo"] == "ADMIN":
+        if coach["ruolo"] == "ADMIN":
         st.divider()
         st.subheader("👥 Gestione Colleghi Allenatori (Admin)")
-            with st.form("nuovo_coach_form", clear_on_submit=True):
+        with st.form("nuovo_coach_form", clear_on_submit=True):
             c_user = st.text_input("Username login (es. marco)").strip().lower()
             c_full = st.text_input("Nome e Cognome (es. Marco Rossi)").strip()
             c_pin = st.text_input("PIN iniziale (4 cifre)", value="1234", max_chars=4).strip()
