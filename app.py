@@ -292,8 +292,14 @@ with tab3:
                 with st.container(border=True):
                     stato_lbl = "🟢 Attivo" if tc["attivo"] else "🔴 Disattivato"
                     st.markdown(f"**{tc['nome_completo']}** (`{tc['nome']}`) — PIN: `{tc['pin']}` — {stato_lbl}")
-                    if st.button("🔄 Attiva / Disattiva", key=f"tog_c_{tc['id']}", use_container_width=True):
+                    col_a, col_b = st.columns(2)
+                    if col_a.button("🔄 Attiva / Disattiva", key=f"tog_c_{tc['id']}", use_container_width=True):
                         supabase.table("allenatori").update({"attivo": not tc["attivo"]}).eq("id", tc["id"]).execute()
+                        st.rerun()
+                    if col_b.button("🗑️ Elimina", key=f"del_c_{tc['id']}", use_container_width=True):
+                        supabase.table("allenamenti").delete().eq("allenatore_id", tc["id"]).execute()
+                        supabase.table("conti_iban").delete().eq("allenatore_id", tc["id"]).execute()
+                        supabase.table("allenatori").delete().eq("id", tc["id"]).execute()
                         st.rerun()
 
 st.divider()
