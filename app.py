@@ -41,7 +41,7 @@ def applica_sfondo(file_img="sfondo.jpg"):
         </style>
         """, unsafe_allow_html=True)
 
-applica_sfondo("sfondo.jpg")
+applica_sfondo("sfondo.png")
 
 # --- CONNESSIONE SUPABASE (SCHEMA 'atletica') ---
 @st.cache_resource
