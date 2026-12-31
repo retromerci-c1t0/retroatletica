@@ -242,3 +242,7 @@ with tab3:
                 if st.button("🗑️ Rimuovi", key=f"del_iban_{c['id']}", use_container_width=True):
                     elimina_iban(c["id"])
                     st.rerun()
+st.divider()
+if st.button("🔒 ESCI / BLOCCA APP", use_container_width=True):
+    st.session_state.autenticato = False
+    st.rerun()
