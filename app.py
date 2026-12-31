@@ -231,7 +231,7 @@ with tab2:
 with tab3:
     st.subheader("Il Mio Profilo")
     nuovo_nome_comp = st.text_input("Nome e Cognome (per il file Excel)", value=coach["nome_completo"])
-    nuova_tariffa = st.number_input("La mia Tariffa Oraria (€)", min_value=1.0, max_value=200.0, value=float(coach["tariffa_oraria"]), step=0.5)
+    nuova_tariffa = st.number_input("La mia Tariffa Oraria (€)", min_value=0.0, max_value=200.0, value=float(coach["tariffa_oraria"]), step=0.5)
     nuovo_pin = st.text_input("Il mio PIN (4 cifre)", value=str(coach["pin"]), max_chars=4, type="password")
 
     if st.button("💾 SALVA PROFILO", type="primary", use_container_width=True):
@@ -265,7 +265,7 @@ with tab3:
                     elimina_iban(c["id"])
                     st.rerun()
 
-        if coach["ruolo"] == "ADMIN":
+    if coach["ruolo"] == "ADMIN":
         st.divider()
         st.subheader("👥 Gestione Colleghi Allenatori (Admin)")
         with st.form("nuovo_coach_form", clear_on_submit=True):
