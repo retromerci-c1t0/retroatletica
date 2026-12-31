@@ -180,11 +180,16 @@ with tab2:
     lista_iban = get_iban_list()
 
     ore_mese = sum(float(r["ore"]) for r in dati_anno if datetime.strptime(r["data"], "%Y-%m-%d").month == mese_sel)
-    compenso = ore_mese * float(coach["tariffa_oraria"])
+    tariffa_attuale = float(coach["tariffa_oraria"])
+    compenso = ore_mese * tariffa_attuale
 
     c1, c2 = st.columns(2)
     c1.metric("Ore Totali", f"{ore_mese:.1f} h")
     c2.metric("Compenso", f"€ {compenso:.2f}")
+
+    if tariffa_attuale <= 0:
+        st.warning("⚠️ Imposta la tua tariffa oraria nella scheda **⚙️ Manutenzione** per calcolare il compenso.")
+
 
     st.divider()
 
@@ -263,17 +268,16 @@ with tab3:
     if coach["ruolo"] == "ADMIN":
         st.divider()
         st.subheader("👥 Gestione Colleghi Allenatori (Admin)")
-        with st.form("nuovo_coach_form", clear_on_submit=True):
+            with st.form("nuovo_coach_form", clear_on_submit=True):
             c_user = st.text_input("Username login (es. marco)").strip().lower()
             c_full = st.text_input("Nome e Cognome (es. Marco Rossi)").strip()
             c_pin = st.text_input("PIN iniziale (4 cifre)", value="1234", max_chars=4).strip()
-            c_tar = st.number_input("Tariffa Oraria (€)", min_value=1.0, max_value=200.0, value=15.0, step=0.5)
             if st.form_submit_button("➕ CREA PROFILO COLLEGA", use_container_width=True):
                 if c_user and c_full and len(c_pin) == 4 and c_pin.isdigit():
                     try:
                         supabase.table("allenatori").insert({
                             "nome": c_user, "nome_completo": c_full, "pin": c_pin,
-                            "tariffa_oraria": float(c_tar), "ruolo": "COACH", "attivo": True
+                            "tariffa_oraria": 0.0, "ruolo": "COACH", "attivo": True
                         }).execute()
                         st.success(f"✅ Creato collega {c_full} (login: {c_user}, PIN: {c_pin})")
                         st.rerun()
