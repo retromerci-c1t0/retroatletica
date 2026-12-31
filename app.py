@@ -1,4 +1,6 @@
+import base64
 import io
+import os
 import smtplib
 from datetime import date, datetime
 from email.message import EmailMessage
@@ -9,13 +11,40 @@ from supabase import create_client, ClientOptions
 # --- CONFIGURAZIONE MOBILE ---
 st.set_page_config(page_title="Ore Atletica", page_icon="icona.png", layout="centered")
 
+def applica_sfondo(file_img="sfondo.jpg"):
+    if os.path.exists(file_img):
+        with open(file_img, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode()
+        ext = "png" if file_img.lower().endswith(".png") else "jpeg"
+        st.markdown(f"""
+        <style>
+        .stApp {{
+            background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.80)),
+                              url("data:image/{ext};base64,{b64}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }}
+        [data-testid="stHeader"] {{ background: transparent !important; }}
+        div[data-testid="stVerticalBlockBorderWrapper"] {{
+            background-color: rgba(15, 23, 42, 0.65) !important;
+            backdrop-filter: blur(6px);
+            border-radius: 12px !important;
+        }}
+        .stButton > button {{ height: 3.2em; font-weight: 600; border-radius: 10px; }}
+        div[data-testid="stMetricValue"] {{ font-size: 1.8rem; }}
+        </style>
+        """, unsafe_allow_html=True)
+    else:
+        st.markdown("""
+        <style>
+        .stButton > button { height: 3.2em; font-weight: 600; border-radius: 10px; }
+        div[data-testid="stMetricValue"] { font-size: 1.8rem; }
+        </style>
+        """, unsafe_allow_html=True)
 
-st.markdown("""
-    <style>
-    .stButton > button { height: 3.2em; font-weight: 600; border-radius: 10px; }
-    div[data-testid="stMetricValue"] { font-size: 1.8rem; }
-    </style>
-""", unsafe_allow_html=True)
+applica_sfondo("sfondo.jpg")
+
 
 # --- ACCESSO RISERVATO ---
 if "autenticato" not in st.session_state:
