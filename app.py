@@ -9,39 +9,54 @@ from supabase import create_client, ClientOptions
 # --- CONFIGURAZIONE MOBILE ---
 st.set_page_config(page_title="Ore Atletica", page_icon="icona.png", layout="centered")
 
-def applica_sfondo(file_img="sfondo.jpg"):
+def applica_sfondo(file_img="sfondo.png"):
+    bg_css = "background-color: #0f172a;"
     if os.path.exists(file_img):
         with open(file_img, "rb") as f:
             b64 = base64.b64encode(f.read()).decode()
         ext = "png" if file_img.lower().endswith(".png") else "jpeg"
-        st.markdown(f"""
-        <style>
-        .stApp {{
-            background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.80)),
+        bg_css = f"""
+            background-color: #0f172a;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)),
                               url("data:image/{ext};base64,{b64}");
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-        }}
-        [data-testid="stHeader"] {{ background: transparent !important; }}
-        div[data-testid="stVerticalBlockBorderWrapper"] {{
-            background-color: rgba(15, 23, 42, 0.65) !important;
-            backdrop-filter: blur(6px);
-            border-radius: 12px !important;
-        }}
-        .stButton > button, .stDownloadButton > button {{ height: 3.2em; font-weight: 600; border-radius: 10px; }}
-        div[data-testid="stMetricValue"] {{ font-size: 1.8rem; }}
-        </style>
-        """, unsafe_allow_html=True)
-    else:
-        st.markdown("""
-        <style>
-        .stButton > button, .stDownloadButton > button {{ height: 3.2em; font-weight: 600; border-radius: 10px; }}
-        div[data-testid="stMetricValue"] {{ font-size: 1.8rem; }}
-        </style>
-        """, unsafe_allow_html=True)
+        """
+    st.markdown(f"""
+    <style>
+    .stApp {{ {bg_css} color: #f8fafc !important; }}
+    [data-testid="stHeader"] {{ background: transparent !important; }}
+    h1, h2, h3 {{
+        color: #ffffff !important;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    }}
+    label, p, span, div[data-testid="stCaptionContainer"] {{
+        color: #f1f5f9 !important;
+    }}
+    button[data-baseweb="tab"] p {{
+        color: #f8fafc !important;
+        font-weight: 600;
+    }}
+    div[data-testid="stVerticalBlockBorderWrapper"],
+    div[data-testid="stForm"] {{
+        background-color: rgba(15, 23, 42, 0.75) !important;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(148, 163, 184, 0.25) !important;
+        border-radius: 12px !important;
+        padding: 1rem;
+    }}
+    .stButton > button, .stDownloadButton > button {{
+        height: 3.2em;
+        font-weight: 600;
+        border-radius: 10px;
+    }}
+    div[data-testid="stMetricValue"] {{ font-size: 1.8rem; color: #ffffff !important; }}
+    </style>
+    """, unsafe_allow_html=True)
 
 applica_sfondo("sfondo.png")
+
 
 # --- CONNESSIONE SUPABASE (SCHEMA 'atletica') ---
 @st.cache_resource
